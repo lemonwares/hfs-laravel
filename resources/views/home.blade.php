@@ -295,6 +295,7 @@
 
           <form id="contact-form" action="{{ route('contact.submit') }}" method="POST" class="space-y-4">
             @csrf
+            <input type="hidden" name="recaptcha_token" id="recaptcha_token">
             <div>
               <label class="block text-[9.5px] font-black text-zinc-400 uppercase tracking-widest mb-1.5">Your Full Name</label>
               <input type="text" name="name" required value="{{ old('name') }}" placeholder="e.g. John Doe"
@@ -482,6 +483,10 @@ if (contactForm && submitBtn) {
         contactForm.querySelectorAll('.js-form-msg').forEach(el => el.remove());
 
         try {
+            // Fetch reCAPTCHA v3 token before submitting
+            const recaptchaToken = await grecaptcha.execute('{{ config('services.recaptcha.site_key') }}', { action: 'contact_submit' });
+            document.getElementById('recaptcha_token').value = recaptchaToken;
+
             const formData = new FormData(contactForm);
             const response = await fetch(contactForm.action, {
                 method: 'POST',

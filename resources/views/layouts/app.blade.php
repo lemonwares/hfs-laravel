@@ -40,6 +40,8 @@
         .animate-fade-in { animation: fadeIn .2s ease-out; }
         @keyframes fadeIn { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: scale(1); } }
     </style>
+    <!-- Google reCAPTCHA v3 -->
+    <script src="https://www.google.com/recaptcha/api.js?render={{ config('services.recaptcha.site_key') }}"></script>
 </head>
 <body class="min-h-full flex flex-col bg-[#f7f9fd] antialiased">
     @yield('content')
