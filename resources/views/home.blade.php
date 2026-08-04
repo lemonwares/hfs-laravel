@@ -271,7 +271,7 @@
             </div>
             <div class="flex flex-wrap items-center gap-4 pt-2">
               <a href="mailto:info@hfsconsult.org" class="rounded-full bg-[#0D21A5] hover:bg-[#0D21A5]/85 text-white font-bold text-xs px-6 py-3.5 flex items-center gap-2 transition-colors">Send Email</a>
-              <a href="https://wa.me/2347010002333" target="_blank" rel="noopener noreferrer" class="rounded-full bg-[#B9C7E8]/20 hover:bg-[#B9C7E8]/40 border border-[#B9C7E8]/35 text-[#0D21A5] font-bold text-xs px-6 py-3.5 flex items-center gap-2 transition-colors">WhatsApp Elizabeth</a>
+              <a href="https://wa.me/2348032548135" target="_blank" rel="noopener noreferrer" class="rounded-full bg-[#B9C7E8]/20 hover:bg-[#B9C7E8]/40 border border-[#B9C7E8]/35 text-[#0D21A5] font-bold text-xs px-6 py-3.5 flex items-center gap-2 transition-colors">WhatsApp Elizabeth</a>
             </div>
           </div>
         </div>
@@ -329,14 +329,13 @@
         <div class="lg:col-span-6 flex flex-col justify-center gap-6">
           <span class="text-[10px] font-black text-[#D1D067] uppercase tracking-widest">REACH US DIRECTLY</span>
           <div class="flex flex-col gap-4">
-            <a href="tel:+2347010002333" class="flex items-center gap-4 bg-white rounded-2xl border border-[#B9C7E8]/25 p-5 hover:border-[#0D21A5]/30 transition-colors group">
+            <a href="tel:+2348032548135" class="flex items-center gap-4 bg-white rounded-2xl border border-[#B9C7E8]/25 p-5 hover:border-[#0D21A5]/30 transition-colors group">
               <span class="h-10 w-10 rounded-xl bg-[#0D21A5]/5 text-[#0D21A5] flex items-center justify-center shrink-0 group-hover:bg-[#0D21A5] group-hover:text-white transition-colors">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.07 12 19.79 19.79 0 0 1 1 3.18 2 2 0 0 1 2.98 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
               </span>
               <div>
                 <span class="block text-[9px] font-black uppercase tracking-widest text-zinc-400 mb-0.5">Phone</span>
-                <span class="block text-sm font-bold text-zinc-800">+234 701 000 2333</span>
-                <span class="block text-xs font-semibold text-zinc-400">+234 803 254 8135</span>
+                <span class="block text-sm font-bold text-zinc-800">+234 803 254 8135</span>
               </div>
             </a>
             <a href="mailto:info@hfsconsult.org" class="flex items-center gap-4 bg-white rounded-2xl border border-[#B9C7E8]/25 p-5 hover:border-[#0D21A5]/30 transition-colors group">
@@ -349,7 +348,7 @@
                 <span class="block text-xs font-semibold text-zinc-400">hfs0consult@gmail.com</span>
               </div>
             </a>
-            <a href="https://wa.me/2347010002333" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 bg-white rounded-2xl border border-[#B9C7E8]/25 p-5 hover:border-[#0D21A5]/30 transition-colors group">
+            <a href="https://wa.me/2348032548135" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 bg-white rounded-2xl border border-[#B9C7E8]/25 p-5 hover:border-[#0D21A5]/30 transition-colors group">
               <span class="h-10 w-10 rounded-xl bg-[#0D21A5]/5 text-[#0D21A5] flex items-center justify-center shrink-0 group-hover:bg-[#0D21A5] group-hover:text-white transition-colors">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
               </span>
@@ -616,7 +615,7 @@ analyzeBtn.addEventListener('click', () => {
 
         // WhatsApp link
         const waMsg = `Hello Elizabeth, I ran the HFS Strategy Planner on your website for a ${data.profile} with a goal of ${data.goal} in ${data.asset}. I would like to schedule a private advisory consultation.`;
-        document.getElementById('modal-wa-link').href = `https://wa.me/2347010002333?text=${encodeURIComponent(waMsg)}`;
+        document.getElementById('modal-wa-link').href = `https://wa.me/2348032548135?text=${encodeURIComponent(waMsg)}`;
 
         openModal();
     })
