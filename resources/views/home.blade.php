@@ -295,7 +295,12 @@
 
           <form id="contact-form" action="{{ route('contact.submit') }}" method="POST" class="space-y-4">
             @csrf
-            <input type="hidden" name="recaptcha_token" id="recaptcha_token">
+            <input type="hidden" name="form_loaded_at" value="{{ time() }}">
+            {{-- Honeypot: hidden from humans, bots often fill it --}}
+            <div aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;">
+              <label for="website">Website</label>
+              <input type="text" name="website" id="website" value="" tabindex="-1" autocomplete="off">
+            </div>
             <div>
               <label class="block text-[9.5px] font-black text-zinc-400 uppercase tracking-widest mb-1.5">Your Full Name</label>
               <input type="text" name="name" required value="{{ old('name') }}" placeholder="e.g. John Doe"
@@ -483,20 +488,6 @@ if (contactForm && submitBtn) {
         contactForm.querySelectorAll('.js-form-msg').forEach(el => el.remove());
 
         try {
-            // Wait for reCAPTCHA to be ready, then fetch a v3 token
-            const recaptchaToken = await new Promise((resolve, reject) => {
-                if (typeof grecaptcha === 'undefined') {
-                    reject(new Error('reCAPTCHA failed to load'));
-                    return;
-                }
-                grecaptcha.ready(() => {
-                    grecaptcha.execute('{{ config('services.recaptcha.site_key') }}', { action: 'contact_submit' })
-                        .then(resolve)
-                        .catch(reject);
-                });
-            });
-            document.getElementById('recaptcha_token').value = recaptchaToken;
-
             const formData = new FormData(contactForm);
             const response = await fetch(contactForm.action, {
                 method: 'POST',
@@ -517,14 +508,23 @@ if (contactForm && submitBtn) {
                 msg.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="shrink-0"><polyline points="20 6 9 17 4 12"/></svg>${data.message}`;
                 contactForm.prepend(msg);
 
-                // Reset form fields
+                // Reset form fields but keep a fresh timing token
                 contactForm.reset();
+                const loadedAt = contactForm.querySelector('[name="form_loaded_at"]');
+                if (loadedAt) loadedAt.value = Math.floor(Date.now() / 1000);
 
                 // Scroll the message into view smoothly
                 msg.scrollIntoView({ behavior: 'smooth', block: 'center' });
             } else {
-                // Validation errors
-                const errors = data.errors ? Object.values(data.errors).flat().join(' ') : 'Something went wrong. Please try again.';
+                // Validation / rate-limit errors
+                let errors = 'Something went wrong. Please try again.';
+                if (response.status === 429) {
+                    errors = 'Too many requests. Please wait a minute and try again.';
+                } else if (data.message) {
+                    errors = data.message;
+                } else if (data.errors) {
+                    errors = Object.values(data.errors).flat().join(' ');
+                }
                 const msg = document.createElement('div');
                 msg.className = 'js-form-msg mb-4 bg-red-50 border border-red-200 text-red-700 text-xs font-bold px-4 py-3 rounded-xl';
                 msg.textContent = errors;
@@ -533,9 +533,7 @@ if (contactForm && submitBtn) {
         } catch (err) {
             const msg = document.createElement('div');
             msg.className = 'js-form-msg mb-4 bg-red-50 border border-red-200 text-red-700 text-xs font-bold px-4 py-3 rounded-xl';
-            msg.textContent = err?.message?.includes('reCAPTCHA')
-                ? 'Security check failed to load. Please refresh and try again.'
-                : 'Network error. Please check your connection and try again.';
+            msg.textContent = 'Network error. Please check your connection and try again.';
             contactForm.prepend(msg);
         } finally {
             // Restore button
