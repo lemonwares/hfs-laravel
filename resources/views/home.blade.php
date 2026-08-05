@@ -483,8 +483,18 @@ if (contactForm && submitBtn) {
         contactForm.querySelectorAll('.js-form-msg').forEach(el => el.remove());
 
         try {
-            // Fetch reCAPTCHA v3 token before submitting
-            const recaptchaToken = await grecaptcha.execute('{{ config('services.recaptcha.site_key') }}', { action: 'contact_submit' });
+            // Wait for reCAPTCHA to be ready, then fetch a v3 token
+            const recaptchaToken = await new Promise((resolve, reject) => {
+                if (typeof grecaptcha === 'undefined') {
+                    reject(new Error('reCAPTCHA failed to load'));
+                    return;
+                }
+                grecaptcha.ready(() => {
+                    grecaptcha.execute('{{ config('services.recaptcha.site_key') }}', { action: 'contact_submit' })
+                        .then(resolve)
+                        .catch(reject);
+                });
+            });
             document.getElementById('recaptcha_token').value = recaptchaToken;
 
             const formData = new FormData(contactForm);
@@ -523,7 +533,9 @@ if (contactForm && submitBtn) {
         } catch (err) {
             const msg = document.createElement('div');
             msg.className = 'js-form-msg mb-4 bg-red-50 border border-red-200 text-red-700 text-xs font-bold px-4 py-3 rounded-xl';
-            msg.textContent = 'Network error. Please check your connection and try again.';
+            msg.textContent = err?.message?.includes('reCAPTCHA')
+                ? 'Security check failed to load. Please refresh and try again.'
+                : 'Network error. Please check your connection and try again.';
             contactForm.prepend(msg);
         } finally {
             // Restore button

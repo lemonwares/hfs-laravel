@@ -25,9 +25,14 @@ class ContactController extends Controller
             'remoteip' => $request->ip(),
         ])->json();
 
-        $score = $recaptchaResponse['score'] ?? 0;
+        $score  = $recaptchaResponse['score'] ?? 0;
+        $action = $recaptchaResponse['action'] ?? '';
 
-        if (empty($recaptchaResponse['success']) || $score < 0.5) {
+        if (
+            empty($recaptchaResponse['success'])
+            || $score < 0.5
+            || $action !== 'contact_submit'
+        ) {
             Log::warning('reCAPTCHA failed', ['response' => $recaptchaResponse, 'ip' => $request->ip()]);
 
             if ($request->expectsJson() || $request->ajax()) {
